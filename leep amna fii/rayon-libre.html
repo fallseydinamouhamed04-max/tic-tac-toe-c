@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rayon Libre — l'annuaire du gratuit légal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<!-- ============================================================
+  GOOGLE ADSENSE — remplace ca-pub-8964297983120873 par TON Publisher ID.
+  Le script est chargé dès le départ (requis par Google) mais aucune
+  pub n'est poussée tant que le visiteur n'a pas donné son consentement
+  (voir le bandeau cookies + la fonction loadAds() plus bas).
+  ============================================================ -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8964297983120873" crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="ca-pub-8964297983120873">
+<style>
+  :root{
+    --bg:#12211D;
+    --bg-deep:#0C1714;
+    --paper:#F1E7D0;
+    --paper-shadow:#DFCFA9;
+    --ink:#231D14;
+    --ink-soft:#5B5540;
+    --stamp-red:#A73B2E;
+    --stamp-green:#2F6F5E;
+    --brass:#C9A227;
+    --line:rgba(35,29,20,0.18);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(ellipse at 20% -10%, rgba(201,162,39,0.08), transparent 45%),
+      radial-gradient(ellipse at 90% 10%, rgba(47,111,94,0.15), transparent 40%),
+      var(--bg);
+    color:var(--paper);
+    font-family:'Inter', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+
+  /* ---------- Header ---------- */
+  header{
+    padding:64px 24px 40px;
+    max-width:1080px;
+    margin:0 auto;
+    text-align:center;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--brass);
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:22px;
+  }
+  .eyebrow::before, .eyebrow::after{
+    content:"";
+    width:24px;
+    height:1px;
+    background:rgba(201,162,39,0.5);
+  }
+  h1{
+    font-family:'Fraunces', serif;
+    font-weight:700;
+    font-size:clamp(38px, 6vw, 68px);
+    line-height:1.04;
+    letter-spacing:-0.01em;
+    margin:0 0 20px;
+    color:#F6EFDD;
+  }
+  h1 em{
+    font-style:italic;
+    font-weight:500;
+    color:var(--brass);
+  }
+  .lede{
+    font-size:17px;
+    line-height:1.6;
+    color:#C9CFC5;
+    max-width:560px;
+    margin:0 auto 36px;
+  }
+
+  .search-wrap{
+    max-width:520px;
+    margin:0 auto;
+    position:relative;
+  }
+  .search-wrap input{
+    width:100%;
+    padding:16px 20px 16px 48px;
+    border-radius:999px;
+    border:1px solid rgba(241,231,208,0.25);
+    background:rgba(255,255,255,0.05);
+    color:#F6EFDD;
+    font-family:'Inter', sans-serif;
+    font-size:15px;
+    outline:none;
+    transition:border-color .2s, background .2s;
+  }
+  .search-wrap input::placeholder{color:#8B9186;}
+  .search-wrap input:focus{border-color:var(--brass); background:rgba(255,255,255,0.08);}
+  .search-wrap svg{
+    position:absolute;
+    left:18px;
+    top:50%;
+    transform:translateY(-50%);
+    width:16px;height:16px;
+    stroke:#8B9186;
+  }
+
+  .stats{
+    display:flex;
+    justify-content:center;
+    gap:28px;
+    margin-top:28px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:#8B9186;
+    flex-wrap:wrap;
+  }
+  .stats b{color:var(--paper); font-weight:600;}
+
+  /* ---------- Drawer tabs ---------- */
+  nav.drawers{
+    max-width:1080px;
+    margin:0 auto;
+    padding:0 24px;
+    display:flex;
+    gap:8px;
+    overflow-x:auto;
+    scrollbar-width:none;
+    position:sticky;
+    top:0;
+    z-index:20;
+    padding-top:16px;
+    padding-bottom:16px;
+    background:linear-gradient(var(--bg) 70%, transparent);
+  }
+  nav.drawers::-webkit-scrollbar{display:none;}
+  .tab{
+    flex:0 0 auto;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:0.03em;
+    color:#C9CFC5;
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(241,231,208,0.14);
+    padding:10px 16px;
+    border-radius:6px 6px 0 0;
+    cursor:pointer;
+    white-space:nowrap;
+    transition:all .15s ease;
+    position:relative;
+  }
+  .tab:hover{background:rgba(255,255,255,0.08); color:var(--paper);}
+  .tab.active{
+    background:var(--paper);
+    color:var(--ink);
+    border-color:var(--paper);
+    font-weight:600;
+  }
+  .tab .count{opacity:0.55; margin-left:6px;}
+
+  /* ---------- Catalog grid ---------- */
+  main{
+    max-width:1080px;
+    margin:0 auto;
+    padding:8px 24px 100px;
+  }
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(250px, 1fr));
+    gap:22px;
+    margin-top:12px;
+  }
+
+  .card{
+    background:var(--paper);
+    color:var(--ink);
+    border-radius:3px;
+    padding:30px 20px 20px;
+    position:relative;
+    box-shadow:0 1px 0 var(--paper-shadow), 0 14px 26px -18px rgba(0,0,0,0.6);
+    display:flex;
+    flex-direction:column;
+    min-height:190px;
+    transition:transform .18s ease, box-shadow .18s ease;
+    border:1px solid rgba(35,29,20,0.06);
+    text-decoration:none;
+    cursor:pointer;
+    outline-offset:3px;
+  }
+  .card:hover{
+    transform:translateY(-3px) rotate(-0.3deg);
+    box-shadow:0 1px 0 var(--paper-shadow), 0 22px 34px -18px rgba(0,0,0,0.65);
+  }
+  /* punch holes like a library catalog card */
+  .card::before, .card::after{
+    content:"";
+    position:absolute;
+    top:12px;
+    width:9px;height:9px;
+    border-radius:50%;
+    background:var(--bg-deep);
+    box-shadow:inset 0 1px 2px rgba(0,0,0,0.6);
+  }
+  .card::before{left:16px;}
+  .card::after{right:16px;}
+
+  .card .fiche-no{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    color:var(--ink-soft);
+    letter-spacing:0.06em;
+    margin-bottom:10px;
+  }
+  .card .stamp{
+    display:inline-block;
+    align-self:flex-start;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10px;
+    font-weight:600;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    padding:4px 9px;
+    border-radius:3px;
+    border:1.5px solid currentColor;
+    transform:rotate(-2deg);
+    margin-bottom:14px;
+  }
+  .card h3{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:20px;
+    margin:0 0 8px;
+    line-height:1.2;
+  }
+  .card p{
+    font-size:13.5px;
+    line-height:1.55;
+    color:var(--ink-soft);
+    margin:0 0 18px;
+    flex-grow:1;
+  }
+  .card .go{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    font-weight:600;
+    color:var(--ink);
+    border-top:1px dashed var(--line);
+    padding-top:12px;
+    margin-top:auto;
+  }
+  .card .go svg{width:12px;height:12px; transition:transform .15s;}
+  .card:hover .go svg{transform:translate(2px,-2px);}
+
+  .empty{
+    text-align:center;
+    padding:80px 20px;
+    color:#8B9186;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    display:none;
+  }
+
+  footer{
+    max-width:1080px;
+    margin:0 auto;
+    padding:40px 24px 60px;
+    border-top:1px solid rgba(241,231,208,0.12);
+    display:flex;
+    justify-content:space-between;
+    gap:20px;
+    flex-wrap:wrap;
+    font-size:13px;
+    color:#8B9186;
+  }
+  footer .brand{
+    font-family:'Fraunces', serif;
+    font-size:16px;
+    color:var(--paper);
+    font-weight:600;
+  }
+  footer .note{max-width:420px; line-height:1.55;}
+
+  @media (max-width:560px){
+    header{padding:48px 18px 28px;}
+    .stats{gap:16px;}
+    .grid{grid-template-columns:1fr;}
+  }
+
+  /* ---------- Emplacements publicitaires ---------- */
+  .ad-slot{
+    max-width:1080px;
+    margin:8px auto;
+    padding:0 24px;
+  }
+  .ad-slot .ad-label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:#6b7268;
+    text-align:center;
+    margin-bottom:6px;
+  }
+  .ad-slot .ad-frame{
+    min-height:90px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border:1px dashed rgba(241,231,208,0.15);
+    border-radius:6px;
+    background:rgba(255,255,255,0.02);
+  }
+  /* carte pub native insérée dans la grille : mêmes dimensions qu'une fiche */
+  .card.ad-native{
+    justify-content:center;
+    align-items:center;
+    background:rgba(241,231,208,0.06);
+    border:1px dashed rgba(241,231,208,0.2);
+    box-shadow:none;
+  }
+  .card.ad-native .ad-label{color:var(--paper); opacity:0.5;}
+  .card.ad-native:hover{transform:none;}
+
+  /* ---------- Fiche sponsorisée ---------- */
+  .card.sponsored{
+    border:1.5px solid var(--brass);
+    box-shadow:0 1px 0 var(--paper-shadow), 0 14px 26px -18px rgba(0,0,0,0.6), 0 0 0 3px rgba(201,162,39,0.08);
+  }
+  .card.sponsored .stamp.sponsor-badge{
+    background:var(--brass);
+    color:#231D14;
+    border-color:var(--brass);
+  }
+
+  /* ---------- Bandeau consentement cookies ---------- */
+  #cookie-banner{
+    position:fixed;
+    left:0; right:0; bottom:0;
+    z-index:100;
+    background:var(--bg-deep);
+    border-top:1px solid rgba(241,231,208,0.15);
+    padding:18px 24px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:18px;
+    flex-wrap:wrap;
+    box-shadow:0 -10px 30px rgba(0,0,0,0.4);
+  }
+  #cookie-banner p{
+    margin:0;
+    font-size:13px;
+    line-height:1.5;
+    color:#C9CFC5;
+    max-width:520px;
+  }
+  #cookie-banner p a{color:var(--brass); text-decoration:underline;}
+  #cookie-banner .actions{display:flex; gap:10px; flex-shrink:0;}
+  #cookie-banner button{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    font-weight:600;
+    padding:10px 16px;
+    border-radius:6px;
+    cursor:pointer;
+    border:1px solid rgba(241,231,208,0.25);
+    background:transparent;
+    color:var(--paper);
+  }
+  #cookie-banner button.accept{
+    background:var(--brass);
+    border-color:var(--brass);
+    color:#231D14;
+  }
+  #cookie-banner.hidden{display:none;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Annuaire tenu à jour · Juillet 2026</div>
+  <h1>Tout ce qui est <em>gratuit</em>,<br>et qui le reste légalement.</h1>
+  <p class="lede">Rayon Libre range, fiche par fiche, les meilleurs logiciels, jeux, cours, outils IA et services qu'on peut utiliser sans payer et sans se cacher. Aucun lien de piratage, aucune pub piégeuse — juste le rayon du fond, bien tenu.</p>
+  <div class="search-wrap">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input id="search" type="text" placeholder="Chercher une fiche — « montage vidéo », « cours de code »…" autocomplete="off">
+  </div>
+  <div class="stats" id="stats"></div>
+</header>
+
+<!-- Emplacement pub #1 : bandeau sous le hero -->
+<div class="ad-slot">
+  <div class="ad-label">Publicité</div>
+  <div class="ad-frame">
+    <ins class="adsbygoogle"
+      style="display:block; width:100%;"
+      data-ad-client="ca-pub-8964297983120873"
+      data-ad-slot="TODO-SLOT-ID-LEADERBOARD"
+      data-ad-format="auto"
+      data-full-width-responsive="true"></ins>
+  </div>
+</div>
+
+<nav class="drawers" id="tabs"></nav>
+
+<main>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty">Aucune fiche ne correspond à cette recherche. Essayez un autre mot-clé.</div>
+</main>
+
+<!-- Emplacement pub #2 : pied de page -->
+<div class="ad-slot">
+  <div class="ad-label">Publicité</div>
+  <div class="ad-frame">
+    <ins class="adsbygoogle"
+      style="display:block; width:100%;"
+      data-ad-client="ca-pub-8964297983120873"
+      data-ad-slot="TODO-SLOT-ID-FOOTER"
+      data-ad-format="auto"
+      data-full-width-responsive="true"></ins>
+  </div>
+</div>
+
+<footer>
+  <div>
+    <div class="brand">Rayon Libre</div>
+    <div style="font-family:'IBM Plex Mono',monospace; font-size:11px; margin-top:4px;">catalogue n° 001 — mis à jour manuellement</div>
+  </div>
+  <p class="note">Chaque fiche pointe vers la source officielle du service. Rayon Libre ne stocke ni n'héberge aucun contenu — vérifiez toujours les conditions d'usage du site vers lequel vous allez. Certaines fiches sont sponsorisées et signalées comme telles ; certains liens sont affiliés.</p>
+</footer>
+
+<div id="cookie-banner" class="hidden">
+  <p>Rayon Libre utilise des cookies publicitaires pour financer l'annuaire (via Google AdSense). Vous pouvez les refuser sans que ça change votre accès au site. <a href="/politique-de-confidentialite.html">En savoir plus</a></p>
+  <div class="actions">
+    <button class="refuse" id="cookie-refuse">Refuser</button>
+    <button class="accept" id="cookie-accept">Accepter</button>
+  </div>
+</div>
+
+<script>
+const DATA = [
+  // ---- Exemple de fiche sponsorisée ----
+  // Ajoute sponsored:true pour l'étiqueter "Sponsorisé" et la faire remonter en tête de son rayon.
+  // Ajoute affiliate:true si l'url est un lien affilié (ajoute rel="sponsored" au clic, requis par Google).
+  // {cat:"Outils", color:"#3E7B8C", title:"NordVPN", desc:"VPN partenaire — offre exclusive Rayon Libre.", url:"https://ton-lien-affilie.com", sponsored:true, affiliate:true},
+
+  // Logiciels
+  {cat:"Logiciels", color:"#2F6F5E", title:"GIMP", desc:"Retouche photo et création graphique, alternative libre à Photoshop.", url:"https://www.gimp.org"},
+  {cat:"Logiciels", color:"#2F6F5E", title:"Blender", desc:"Modélisation 3D, animation et rendu, utilisé jusque dans des studios pro.", url:"https://www.blender.org"},
+  {cat:"Logiciels", color:"#2F6F5E", title:"DaVinci Resolve", desc:"Montage vidéo et étalonnage de niveau professionnel, version gratuite très complète.", url:"https://www.blackmagicdesign.com/products/davinciresolve"},
+  {cat:"Logiciels", color:"#2F6F5E", title:"Audacity", desc:"Enregistrement et édition audio multipiste, simple et éprouvé.", url:"https://www.audacityteam.org"},
+  {cat:"Logiciels", color:"#2F6F5E", title:"OBS Studio", desc:"Capture d'écran et streaming en direct, standard du secteur.", url:"https://obsproject.com"},
+  {cat:"Logiciels", color:"#2F6F5E", title:"LibreOffice", desc:"Suite bureautique complète, compatible avec les formats Word et Excel.", url:"https://www.libreoffice.org"},
+
+  // Jeux
+  {cat:"Jeux", color:"#A73B2E", title:"itch.io", desc:"Des milliers de jeux indépendants gratuits, souvent expérimentaux.", url:"https://itch.io"},
+  {cat:"Jeux", color:"#A73B2E", title:"GOG — Jeux gratuits", desc:"Sélection de jeux classiques offerts sans DRM, légalement.", url:"https://www.gog.com/en/games?priceRange=0,0"},
+  {cat:"Jeux", color:"#A73B2E", title:"Epic Games Store", desc:"Un ou plusieurs jeux offerts chaque semaine, à garder à vie.", url:"https://store.epicgames.com/en-US/free-games"},
+  {cat:"Jeux", color:"#A73B2E", title:"Steam — Free to Play", desc:"Catalogue de jeux jouables gratuitement, filtrable par genre.", url:"https://store.steampowered.com/genre/Free%20to%20Play/"},
+  {cat:"Jeux", color:"#A73B2E", title:"Prime Gaming", desc:"Jeux et contenus offerts chaque mois avec un compte Amazon Prime.", url:"https://gaming.amazon.com"},
+
+  // Streaming légal
+  {cat:"Streaming", color:"#C9A227", title:"Pluto TV", desc:"Chaînes en direct et films gratuits, financés par la publicité, sans compte.", url:"https://pluto.tv"},
+  {cat:"Streaming", color:"#C9A227", title:"Tubi", desc:"Catalogue de films et séries gratuit, légal, soutenu par la pub.", url:"https://tubitv.com"},
+  {cat:"Streaming", color:"#C9A227", title:"Arte.tv", desc:"Documentaires, films et créations originales en accès libre.", url:"https://www.arte.tv"},
+  {cat:"Streaming", color:"#C9A227", title:"Internet Archive — Films", desc:"Films du domaine public et archives audiovisuelles libres de droits.", url:"https://archive.org/details/movies"},
+  {cat:"Streaming", color:"#C9A227", title:"France TV", desc:"Replay gratuit des chaînes publiques françaises.", url:"https://www.france.tv"},
+
+  // Apprentissage
+  {cat:"Apprentissage", color:"#5B7FA6", title:"freeCodeCamp", desc:"Cursus complet de développement web, gratuit du début à la fin.", url:"https://www.freecodecamp.org"},
+  {cat:"Apprentissage", color:"#5B7FA6", title:"Khan Academy", desc:"Cours de maths, sciences et économie, du collège à l'université.", url:"https://www.khanacademy.org"},
+  {cat:"Apprentissage", color:"#5B7FA6", title:"OpenClassrooms — cours libres", desc:"De nombreux cours accessibles gratuitement sans abonnement.", url:"https://openclassrooms.com/fr/courses"},
+  {cat:"Apprentissage", color:"#5B7FA6", title:"Duolingo", desc:"Apprentissage des langues par petites leçons quotidiennes.", url:"https://www.duolingo.com"},
+  {cat:"Apprentissage", color:"#5B7FA6", title:"MIT OpenCourseWare", desc:"Supports de cours complets du MIT, en libre accès.", url:"https://ocw.mit.edu"},
+
+  // Design & Assets
+  {cat:"Design & Assets", color:"#8B5FA6", title:"Unsplash", desc:"Photos haute résolution, libres d'usage commercial.", url:"https://unsplash.com"},
+  {cat:"Design & Assets", color:"#8B5FA6", title:"Google Fonts", desc:"Bibliothèque de polices libres, prêtes pour le web.", url:"https://fonts.google.com"},
+  {cat:"Design & Assets", color:"#8B5FA6", title:"Pexels", desc:"Photos et vidéos gratuites, libres de droits.", url:"https://www.pexels.com"},
+  {cat:"Design & Assets", color:"#8B5FA6", title:"Coolors", desc:"Générateur de palettes de couleurs pour vos projets.", url:"https://coolors.co"},
+  {cat:"Design & Assets", color:"#8B5FA6", title:"OpenGameArt", desc:"Sprites, sons et musiques libres pour créateurs de jeux.", url:"https://opengameart.org"},
+
+  // Outils en ligne
+  {cat:"Outils", color:"#3E7B8C", title:"Canva (gratuit)", desc:"Création graphique simple, modèles prêts à l'emploi.", url:"https://www.canva.com"},
+  {cat:"Outils", color:"#3E7B8C", title:"TinyPNG", desc:"Compression d'images sans perte visible de qualité.", url:"https://tinypng.com"},
+  {cat:"Outils", color:"#3E7B8C", title:"CloudConvert", desc:"Conversion de fichiers entre presque tous les formats.", url:"https://cloudconvert.com"},
+  {cat:"Outils", color:"#3E7B8C", title:"Notion (plan gratuit)", desc:"Prise de notes, bases de données et organisation personnelle.", url:"https://www.notion.so"},
+  {cat:"Outils", color:"#3E7B8C", title:"Remove.bg", desc:"Suppression automatique de fond d'image en un clic.", url:"https://www.remove.bg"},
+
+  // IA — Texte & Chat
+  {cat:"IA · Texte", color:"#D97757", title:"ChatGPT", desc:"Assistant conversationnel généraliste d'OpenAI, version gratuite disponible.", url:"https://chatgpt.com"},
+  {cat:"IA · Texte", color:"#D97757", title:"Claude", desc:"Assistant IA d'Anthropic pour écrire, résumer et raisonner, gratuit avec quota quotidien.", url:"https://claude.ai"},
+  {cat:"IA · Texte", color:"#D97757", title:"Google Gemini", desc:"Assistant IA intégré à l'écosystème Google (Docs, Gmail…), gratuit.", url:"https://gemini.google.com"},
+  {cat:"IA · Texte", color:"#D97757", title:"Microsoft Copilot", desc:"Assistant IA intégré à Windows et Edge, gratuit sans inscription.", url:"https://copilot.microsoft.com"},
+
+  // IA — Image
+  {cat:"IA · Image", color:"#6C5CE7", title:"Bing Image Creator", desc:"Génération d'images par IA (moteur DALL-E), gratuit avec un compte Microsoft.", url:"https://www.bing.com/images/create"},
+  {cat:"IA · Image", color:"#6C5CE7", title:"Adobe Firefly", desc:"Génération et retouche d'image par IA, crédits gratuits chaque mois.", url:"https://firefly.adobe.com"},
+  {cat:"IA · Image", color:"#6C5CE7", title:"Leonardo.Ai", desc:"Génération d'images pour illustration et concept art, crédits gratuits quotidiens.", url:"https://leonardo.ai"},
+  {cat:"IA · Image", color:"#6C5CE7", title:"Ideogram", desc:"Génération d'images avec texte lisible intégré, version gratuite.", url:"https://ideogram.ai"},
+
+  // IA — Vidéo
+  {cat:"IA · Vidéo", color:"#E84393", title:"CapCut", desc:"Montage vidéo avec sous-titrage, retouche et effets pilotés par IA, gratuit.", url:"https://www.capcut.com"},
+  {cat:"IA · Vidéo", color:"#E84393", title:"Runway", desc:"Génération et édition vidéo par IA, essai gratuit à l'inscription.", url:"https://runwayml.com"},
+  {cat:"IA · Vidéo", color:"#E84393", title:"Pika", desc:"Génération de courtes vidéos animées à partir de texte ou d'image, crédits gratuits.", url:"https://pika.art"},
+  {cat:"IA · Vidéo", color:"#E84393", title:"HeyGen", desc:"Avatars parlants et doublage automatique par IA, essai gratuit.", url:"https://www.heygen.com"},
+
+  // IA — Audio & Voix
+  {cat:"IA · Audio", color:"#16A085", title:"ElevenLabs", desc:"Synthèse vocale très réaliste et clonage de voix, quota gratuit mensuel.", url:"https://elevenlabs.io"},
+  {cat:"IA · Audio", color:"#16A085", title:"Suno", desc:"Composition de chansons complètes par IA à partir d'un simple texte, générations gratuites limitées.", url:"https://suno.com"},
+  {cat:"IA · Audio", color:"#16A085", title:"Udio", desc:"Création de musique par IA, essai gratuit sans carte bancaire.", url:"https://www.udio.com"},
+  {cat:"IA · Audio", color:"#16A085", title:"Otter.ai", desc:"Transcription et résumé automatique de réunions, plan gratuit.", url:"https://otter.ai"},
+
+  // IA — Code
+  {cat:"IA · Code", color:"#F0932B", title:"GitHub Copilot", desc:"Complétion et génération de code assistées par IA, offre gratuite limitée.", url:"https://github.com/features/copilot"},
+  {cat:"IA · Code", color:"#F0932B", title:"Cursor", desc:"Éditeur de code pensé pour l'IA, plan gratuit disponible.", url:"https://www.cursor.com"},
+  {cat:"IA · Code", color:"#F0932B", title:"Codeium", desc:"Autocomplétion de code par IA, gratuit pour un usage individuel.", url:"https://codeium.com"},
+  {cat:"IA · Code", color:"#F0932B", title:"Replit", desc:"Environnement de développement en ligne avec assistant IA intégré, plan gratuit.", url:"https://replit.com"},
+
+  // IA — Productivité & Recherche
+  {cat:"IA · Recherche", color:"#B33771", title:"Perplexity", desc:"Moteur de recherche conversationnel qui cite ses sources, gratuit.", url:"https://www.perplexity.ai"},
+  {cat:"IA · Recherche", color:"#B33771", title:"NotebookLM", desc:"Assistant de recherche et de synthèse de documents par Google, gratuit.", url:"https://notebooklm.google"},
+  {cat:"IA · Recherche", color:"#B33771", title:"Notion AI", desc:"Assistant d'écriture et d'organisation intégré à Notion, essai inclus dans le plan gratuit.", url:"https://www.notion.com/product/ai"},
+  {cat:"IA · Recherche", color:"#B33771", title:"Elicit", desc:"Assistant de recherche scientifique qui synthétise la littérature académique, plan gratuit.", url:"https://elicit.com"},
+];
+
+const CATS = ["Tout", ...Array.from(new Set(DATA.map(d=>d.cat)))];
+
+const tabsEl = document.getElementById('tabs');
+const gridEl = document.getElementById('grid');
+const emptyEl = document.getElementById('empty');
+const statsEl = document.getElementById('stats');
+const searchEl = document.getElementById('search');
+
+let activeCat = "Tout";
+
+function counts(){
+  const c = {};
+  CATS.forEach(cat=>{
+    c[cat] = cat === "Tout" ? DATA.length : DATA.filter(d=>d.cat===cat).length;
+  });
+  return c;
+}
+
+function renderTabs(){
+  const c = counts();
+  tabsEl.innerHTML = CATS.map(cat => `
+    <button class="tab ${cat===activeCat?'active':''}" data-cat="${cat}">
+      ${cat} <span class="count">${c[cat]}</span>
+    </button>
+  `).join('');
+  tabsEl.querySelectorAll('.tab').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      activeCat = btn.dataset.cat;
+      renderTabs();
+      renderGrid();
+    });
+  });
+}
+
+// Une carte pub native s'insère toutes les NATIVE_AD_EVERY fiches (même format que les fiches).
+const NATIVE_AD_EVERY = 8;
+let nativeAdCounter = 0;
+
+function nativeAdCard(){
+  nativeAdCounter++;
+  return `
+    <div class="card ad-native">
+      <div class="ad-label">Publicité</div>
+      <ins class="adsbygoogle"
+        style="display:block; width:100%; min-height:120px;"
+        data-ad-client="ca-pub-8964297983120873"
+        data-ad-slot="TODO-SLOT-ID-NATIVE-${nativeAdCounter}"
+        data-ad-format="fluid"
+        data-ad-layout-key="-fb+5w+4e-db+86"></ins>
+    </div>
+  `;
+}
+
+function renderGrid(){
+  const q = searchEl.value.trim().toLowerCase();
+  let filtered = DATA.filter(d=>{
+    const matchCat = activeCat === "Tout" || d.cat === activeCat;
+    const matchQ = !q || d.title.toLowerCase().includes(q) || d.desc.toLowerCase().includes(q) || d.cat.toLowerCase().includes(q);
+    return matchCat && matchQ;
+  });
+
+  // Les fiches sponsorisées remontent en tête (transparence : elles restent étiquetées).
+  filtered = [...filtered].sort((a,b) => (b.sponsored?1:0) - (a.sponsored?1:0));
+
+  nativeAdCounter = 0;
+  let html = '';
+  filtered.forEach((d, i) => {
+    html += `
+      <a class="card ${d.sponsored ? 'sponsored' : ''}" href="${d.url}" target="_blank" rel="noopener noreferrer${d.affiliate ? ' sponsored' : ''}">
+        <div class="fiche-no">Fiche n° ${String(i+1).padStart(3,'0')}</div>
+        <span class="stamp ${d.sponsored ? 'sponsor-badge' : ''}" style="${d.sponsored ? '' : `color:${d.color}`}">${d.sponsored ? 'Sponsorisé' : d.cat}</span>
+        <h3>${d.title}</h3>
+        <p>${d.desc}</p>
+        <span class="go">
+          Ouvrir la ressource
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+        </span>
+      </a>
+    `;
+    // insère une carte pub native toutes les N fiches (jamais en position 1, jamais si peu de résultats)
+    if ((i + 1) % NATIVE_AD_EVERY === 0 && i + 1 < filtered.length) {
+      html += nativeAdCard();
+    }
+  });
+
+  gridEl.innerHTML = html;
+  emptyEl.style.display = filtered.length === 0 ? 'block' : 'none';
+  statsEl.innerHTML = `<span><b>${DATA.length}</b> fiches</span><span><b>${CATS.length-1}</b> rayons</span><span><b>${filtered.length}</b> affichées</span>`;
+
+  if (consentGiven()) pushAds();
+}
+
+searchEl.addEventListener('input', renderGrid);
+
+/* ============================================================
+   CONSENTEMENT COOKIES & CHARGEMENT DES PUBS
+   Les pubs AdSense ne se chargent qu'après un clic sur "Accepter".
+   Le choix est mémorisé (localStorage) pour ne pas re-demander
+   à chaque visite.
+   ============================================================ */
+const CONSENT_KEY = 'rayon-libre-cookie-consent';
+
+function consentGiven(){
+  return localStorage.getItem(CONSENT_KEY) === 'accepted';
+}
+
+function pushAds(){
+  // (adsbygoogle = window.adsbygoogle || []).push({}) doit être appelé
+  // une fois par bloc <ins class="adsbygoogle"> nouvellement inséré.
+  document.querySelectorAll('ins.adsbygoogle:not([data-loaded])').forEach(ins=>{
+    ins.setAttribute('data-loaded', 'true');
+    try{ (window.adsbygoogle = window.adsbygoogle || []).push({}); }catch(e){}
+  });
+}
+
+function initCookieBanner(){
+  const banner = document.getElementById('cookie-banner');
+  const stored = localStorage.getItem(CONSENT_KEY);
+  if (!stored) banner.classList.remove('hidden');
+
+  document.getElementById('cookie-accept').addEventListener('click', ()=>{
+    localStorage.setItem(CONSENT_KEY, 'accepted');
+    banner.classList.add('hidden');
+    pushAds();
+  });
+  document.getElementById('cookie-refuse').addEventListener('click', ()=>{
+    localStorage.setItem(CONSENT_KEY, 'refused');
+    banner.classList.add('hidden');
+    // masque les emplacements pub plutôt que d'afficher un cadre vide
+    document.querySelectorAll('.ad-slot, .ad-native').forEach(el => el.style.display = 'none');
+  });
+
+  if (stored === 'refused'){
+    document.querySelectorAll('.ad-slot, .ad-native').forEach(el => el.style.display = 'none');
+  }
+}
+
+renderTabs();
+renderGrid();
+initCookieBanner();
+</script>
+
+</body>
+</html>
